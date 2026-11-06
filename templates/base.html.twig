@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF=8">
+    <meta name="viewport" content="width=device-width", initial-scale="1.0">
+    <title>{{ pageTitle }}</title> <!-- accessing PHP/twig commands -->
+    <link rel="stylesheet" href="css/base.css"> <!-- linking to the different css files and connecting to each html/php through this file requring to call them once. -->
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css"> 
+</head>
+<body>
+
+    {% include 'header.html.twig' %} <!-- only called here (base) not required to call it anywhere else but using {% extends 'base.html.twig' %} instead of "include" -->
+    <main class="site-main">
+        {% block content %} {% endblock %}
+    </main>
+    {% include 'footer.html.twig' %}
+</body>
+</html>
