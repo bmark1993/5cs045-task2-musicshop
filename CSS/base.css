@@ -15,3 +15,6 @@ div.content  div.products {
   margin: 10px auto;
   padding: 40px 20px;
 }
+
+a { text-decoration: none; }
+ul { list-style: none; }
