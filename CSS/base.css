@@ -11,13 +11,14 @@ body{ font-family: Arial, Helvetica, sans-serif;
 a { text-decoration: none; }
 ul { list-style: none; }
 
-
-.site-main,
 .content {
+     flex: 1;
+}
+
+.site-main {
     max-width: 1100px;
     margin-left: auto;
     margin-right: auto;
     padding: 40px 20px;
     text-align: center;
-    flex: 1;
 }
