@@ -16,3 +16,32 @@
     flex-wrap: wrap;
     gap: 12px;
 }
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 24px;
+}
+
+.main-nav a {
+    color: #d6dcf0;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+    color: #fff;
+    border-bottom-color: #4da3ff;
+}
+
+@media (max-width: 600px) {
+    .header-inner { flex-direction: column; }
+    .main-nav ul { gap: 16px; }
+}
