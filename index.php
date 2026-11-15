@@ -12,13 +12,14 @@ $twig->addGlobal('session', $_SESSION);
 $pageTitle = 'The Music Shop';
 $errors = [];
 //https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html the PHP example show case the prepare statment to prevent SQL injection. 
-$stmt = $conn->prepare('SELECT * FROM(Select A.*, B.price, C.quantity, D.branch_name
+$stmt = $conn->prepare('Select A.id, A.name, A.type, A.date_manufactured,
+                                       B.price, C.quantity, D.branch_name
                                       from products A
                                       left join prices B
-                                      on A.id = B.product_id
-                                      AND B.updated_date = (select MAX(updated_date)
-                                                            from prices
-                                                            where product_id = A.id
+                                        on B.product_id = A.id
+                                        AND B.updated_date = (select MAX(updated_date)
+                                                                from prices
+                                                                where product_id = A.id)
                                       left join stock C
                                       ON C.product_id = A.id 
                                       left join shops D
