@@ -2,6 +2,7 @@
 session_start();
 // Point to library
 require_once 'vendor/autoload.php';
+require_once 'db.php';
 
 // Set up Environment
 $loader = new \Twig\Loader\FilesystemLoader('templates'); 
