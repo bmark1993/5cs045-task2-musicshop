@@ -1,12 +1,12 @@
 <?php
 session_start();
 // Point to library
-require_once 'vendor/autoload.php'; 
+require_once 'vendor/autoload.php';
 
 // Set up Environment
 $loader = new \Twig\Loader\FilesystemLoader('templates'); 
-$twig = new \Twig\Environment($loader);      
-$twig->addGlobal('session', $_SESSION);    
+$twig = new \Twig\Environment($loader);
+$twig->addGlobal('session', $_SESSION);
 
 $pageTitle = 'The Music Shop';
 
