@@ -33,8 +33,23 @@ $stmt = $conn->prepare('SELECT * FROM(Select A.*, B.price, C.quantity, D.branch_
                                       on C.shop_id  = D.id
                                       ) as T
                                       where rn =1');
-
+initially attempted this change:
+$stmt = $conn->prepare('SELECT * FROM(Select A.*, B.price, C.quantity, D.branch_name
+                                      from products A
+                                      left join prices B
+                                      on A.id = B.product_id
+                                      AND B.updated_date = (select MAX(updated_date)
+                                                            from prices
+                                                            where product_id = A.id
+                                      left join stock C
+                                      ON C.product_id = A.id 
+                                      left join shops D
+                                      on D.id  = C.shop_id
+                                     order by A.name');
 This crashed everything within 30 minutes of use, Which resulted in me having to recover my work and save my Data elsewhere. 
+
+
+
 to recover everything i followed the below steps. 
 
 MySQL (XAMPP) crash recovery – steps taken
