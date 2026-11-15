@@ -5,7 +5,8 @@ require_once 'vendor/autoload.php';
 require_once 'db.php';
 
 $loader = new \Twig\Loader\FilesystemLoader('templates'); 
-$twig = new \Twig\Environment($loader);      
+$twig = new \Twig\Environment($loader);
+$twig->addGlobal('session', $_SESSION);
 
 $pageTitle = 'The Music Shop Registration';
 $errors = [];
@@ -63,7 +64,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (empty($errors)) {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $role = 'customer';
-
         $stmt = $conn->prepare('INSERT INTO users (username, first_name, last_name, email, password_hash, role) VALUES (?, ?, ?, ?, ?, ?)');
         $stmt->bind_param('ssssss', $username, $first_name, $last_name, $email, $hash, $role);
         $stmt->execute();
