@@ -9,17 +9,25 @@
                 <li><a href="contact.php">Contact</a></li>
                 {% if session.user_id %}
                     {# Show who is logged in#}
-                    <li class="login">Hi, {{ session.username }}</li>
+                    <li class="login">Hi, {{ session.first_name }}</li>
                     {# Only admins see the Admin link #}
                     {% if session.role == 'admin' %}
                         <li><a href="admin.php">Admin</a></li>
                     {% endif %}
+
                     <li><a href="logout.php">Log Out</a></li>
-                    {% else %}
+
+                {# Not logged in: show Log In and Sign Up #}
+                {% else %}
                     <li class="login"><a href="login.php">Log In</a></li>
                     <li><a href="register.php">Sign Up</a></li>
                 {% endif %}
             </ul>
         </nav>
+            <form method="get" action="index.php" id="search-form" class="search-form">
+                {# |default('') = show empty text if this page didn't send q #}
+                <input type="search" name="q" autocomplete="off"placeholder="Search e.g. guitar valletta" value="{{ q|default('') }}">
+                <button type="submit">Search</button>
+            </form>
     </div>
 </header>
