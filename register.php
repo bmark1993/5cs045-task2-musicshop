@@ -1,11 +1,13 @@
 <?php
 
 session_start();
+// Point to library
 require_once 'vendor/autoload.php'; 
 require_once 'db.php';
 
+// Set up Environment
 $loader = new \Twig\Loader\FilesystemLoader('templates'); 
-$twig = new \Twig\Environment($loader);
+$twig = new \Twig\Environment($loader);      
 $twig->addGlobal('session', $_SESSION);
 
 $pageTitle = 'The Music Shop Registration';
@@ -15,6 +17,13 @@ $username = '';
 $first_name = '';
 $last_name = '';
 $email = '';
+
+$typed = $_POST['captcha'] ?? '';       /* what the user typed */
+$correct = $_SESSION['answer'] ?? '';   /* what PHP remembered */
+//captcha
+if ($typed != $correct) {
+    $errors[] = 'Captcha answer is wrong.';
+}
 
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? ''); /* "?? ''" should allow the cell to be "empty" if not filled*/
@@ -64,8 +73,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (empty($errors)) {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $role = 'customer';
-        $stmt = $conn->prepare('INSERT INTO users (username, first_name, last_name, email, password_hash, role) VALUES (?, ?, ?, ?, ?, ?)');
-        $stmt->bind_param('ssssss', $username, $first_name, $last_name, $email, $hash, $role);
+        $stmt = $conn->prepare('INSERT INTO users (username, first_name, last_name, email, password_hash, role) VALUES (?, ?, ?, ?, ?, ?)'); 
+        $stmt->bind_param('ssssss', $username, $first_name, $last_name, $email, $hash, $role);/*ssssss.... binds the "values" entered before for the appropriate variable */
         $stmt->execute();
 
         header('Location: login.php');
@@ -74,6 +83,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 }
 
+//captcha -- a little simple, prefered to add the Captcha from Google systems which checks the background instead. But ran out of time. 
+$a = random_int(1,9);
+$b = random_int(1,9);
+$_SESSION['answer'] = $a +$b;
+$question = $a . '+' . $b;
+
 echo $twig->render('register.html.twig', [
     'pageTitle' => $pageTitle,
 'errors' => $errors,
@@ -81,4 +96,5 @@ echo $twig->render('register.html.twig', [
 'first_name' => $first_name,
 'last_name' => $last_name,
 'email' => $email,
+'question' => $question,
 ]);
