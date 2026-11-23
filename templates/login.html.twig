@@ -1,18 +1,32 @@
-
 {% extends 'base.html.twig' %}
 {%  block content %}
 <h1>Log In</h1>
-<p>{{ error }}</p>
+{% if errors %}
+    {% for error in errors %}
+        <div class="alert theme-danger" role="alert">{{ error }}</div>
+    {% endfor %}
+{% endif %}
 
+<div class="row justify-content-center">
+     <div class="col-md-3 text-start">
+        <form method="post" action="login.php">
+            <div class="mb-1">
+                <label for="email" class="form-label">Email: </label>
+                <input type="text" class="form-control" id="email" name="email">
+            </div>
+            <div class="mb-1">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Enter password">
+            </div>
 
-<form method="post" action="login.php">
-    <label for="username">User Name:</label><br>
-    <input type="text" id="username" name="username"><br>
+            <div class="captcha">
+                <label>What is {{ question }}?</label>
+                <input type="number" name="captcha">
+            </div>
 
-    <label for="password">Password:</label><br>
-    <input type="password" id="password" name="password"><br>
-
-    <button type="submit">Log In</button>
-    <a href="register.php">Register Now</a>
-</form>
+            <button type="submit" class="btn theme-primary w-100">Log In</button>
+             <p class="mt-1">No account? <a href="register.php">Register now</a></p>
+        </form>
+    </div>
+</div>
 {% endblock %} 
