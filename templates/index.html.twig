@@ -1,9 +1,51 @@
 {% extends 'base.html.twig' %}
 
-{%  block content %}
+{% block content %}
 <section class="content">
     <h1>Welcome to: The Music Shop</h1>
-    <p> Please go through any equipment you might need and "add to cart"</p>
-    <p> Make sure you visit our local shops on you way we will let you try any instrument you wish. </p>
+    <p>Please go through any equipment you might need and "add to cart"</p>
+    <p>Make sure you visit our local shops on your way, we will let you try any instrument you wish.</p>
+
+    {% if session.role == 'admin' %}
+        <a href="product_add.php" class="btn theme-primary mb-3">+ Add product</a>
+    {% endif %}
+
+    {# container = centred page width. The row goes INSIDE it (Bootstrap rule)
+       https://getbootstrap.com/docs/5.3/layout/grid/ #}
+    <div class="container my-4 text-start">
+        <div id="results" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-5">
+            {% for product in products %}
+                <div class="col">
+                    <div class="ratio ratio-16x9 mb-3">
+                        <img src="images/{{ product.id }}.jpg" alt="{{ product.name }}" class="object-fit-contain">
+                    </div>
+
+                    {# thin dark line, then name / details / price #}
+                    <div class="border-top border-dark pt-2">
+                        <h6 class="fw-bold mb-1">{{ product.name }}</h6>
+                        <p class="text-muted small mb-1">{{ product.type }} · {{ product.branch_name }} · {{ product.quantity }} in stock</p>
+                        <p class="fw-bold mb-2">€{{ product.price|number_format(2) }}</p>
+
+                        {% if session.role == 'admin' %}
+                            <a href="product_edit.php?id={{ product.id }}" class="btn btn-outline-dark btn-sm">Edit</a>
+                            <form method="post" action="product_delete.php" class="d-inline"
+                                  onsubmit="return confirm('Delete this product?');">
+                                <input type="hidden" name="id" value="{{ product.id }}">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                            </form>
+                        {% else %}
+                            <form method="post" action="cart_add.php" class="d-inline">
+                                <input type="hidden" name="id" value="{{ product.id }}">
+                                <button type="submit" class="btn btn-dark btn-sm">Add to cart</button>
+                            </form>
+                        {% endif %}
+                    </div>
+
+                </div>
+            {% else %}
+                <div class="col-12 text-center text-muted py-4">No products found.</div>
+            {% endfor %}
+        </div>
+    </div>
 </section>
-{% endblock %} 
+{% endblock %}
