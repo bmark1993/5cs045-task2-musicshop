@@ -56,6 +56,7 @@ if ($typed != $correct) {
 
 }
 
+//captcha before each login to ensure Sessions is more secure. 
 $a = random_int(1,9);
 $b = random_int(1,9);
 $_SESSION['answer'] = $a +$b;
