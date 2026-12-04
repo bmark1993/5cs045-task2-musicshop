@@ -15,8 +15,7 @@
 
         <form method="post" action="product_add.php">
 
-        {# Each input: the name="" must match the $_POST key in Step 2.
-           value="{{ ... }}" pre-fills it. Twig auto-escapes, which is output escaping. #}
+
         <div class="mb-3">
             <label class="form-label" for="name">Product Name</label>
             <input class="form-control" type="text" id="name" name="name" value="{{ product.name }}" required>
@@ -46,8 +45,7 @@
             <label class="form-label" for="shop_id">Shop</label>
             <select class="form-select" id="shop_id" name="shop_id" required>
                 <option value="">Choose a shop</option>
-                {# Shows the name without " Branch" but sends the id.
-                   Marks the product's current shop as selected. #}
+
                 {% for shop in shops %}
                     <option value="{{ shop.id }}" {% if shop.id == product.shop_id %}selected{% endif %}>
                         {{ shop.branch_name|replace({' Branch': ''}) }}
