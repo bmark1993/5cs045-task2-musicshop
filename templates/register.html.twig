@@ -10,38 +10,45 @@
 
 <div class="row justify-content-center">
     <div class="col-md-6">
-        <form novalidate method="post" action="register.php">
-            <div class="mb-3"></div>
-                <label for="username">User Name:</label><br>
-                <input type="text" id="username" name="username" value ="{{ username }}" required><br>
+        <form class="needs-validation" novalidate method="post" action="register.php">
+            <div class="form-floating mb-2">
+                <input type="text" class="form-control" id="username" name="username" value ="{{ username }}" required><br>
+                <label for="username">User Name:</label>
             </div>
-            <div class="mb-3">
-                <label for="first_name">First Name:</label><br>
-                <input type="text" id="first_name" name="first_name" value ="{{ first_name }}" required><br>
+
+            <div class="form-floating mb-2">
+                <input type="text" class="form-control" id="first_name" name="first_name" value ="{{ first_name }}" required><br>
+                <label for="first_name">First Name:</label>
             </div>
-            <div class="mb-3">
-                <label for="last_name">Last Name:</label><br>
-                <input type="text" id="last_name" name="last_name" value ="{{ last_name }}" required><br>
+
+            <div class="form-floating mb-2">
+                <input type="text" class="form-control" id="last_name" name="last_name" value ="{{ last_name }}" required><br>
+                <label for="last_name">Last Name:</label>
+            </div>
+
+            <div class="form-floating mb-2">
+                <input type="email" class="form-control" id="email" name="email" value ="{{ email }}" required><br>
+                <label for="email">Email:</label>
+                <div class="invalid-feedback">Please enter your email.</div>
+            </div>
+
+            <div class="form-floating mb-2">
+                <input type="password" class="form-control" id="password" name="password" required><br>
+                <label for="password">Password:</label>
+            </div>
+
+            <div class="form-floating mb-2">
+                <input type="password" class="form-control" id="confirm" name="confirm" required><br>
+                <label for="confirm">Confirm Password:</label>
+            </div>
+
+            <div class="form-floating mb-2">
+                <input type="number" class="form-control" id="captcha" name="captcha" placeholder="Answer">
+                <label for="captcha">What is {{ question }}?</label>
             </div>
 
             <div class="mb-3">
-                <label for="email">Email:</label><br>
-                <input type="email" id="email" name="email" value ="{{ email }}" required><br>
-            </div>
-            <div class="mb-3">
-                <label for="password">Password:</label><br>
-                <input type="password" id="password" name="password" required><br>
-            </div>
-            <div class="mb-3">
-                <label for="confirm">Confirm Password:</label><br>
-                <input type="password" id="confirm" name="confirm" required><br>
-            </div>
-            <div class="captcha">
-                <label>What is {{ question }}?</label>
-                <input type="number" name="captcha">
-            </div>
-            <div class="mb-3">
-                <button type="submit">Sign up</button>
+                <button type="submit" class="btn btn-primary w-100">Sign Up</button>
             </div>
         </form>
     </div>
