@@ -10,9 +10,14 @@
                 {% if session.user_id %}
                     {# Show who is logged in#}
                     <li class="login">Hi, {{ session.first_name }}</li>
+                    <li>
+                        <a href="cart.php" title="Cart">
+                            <img src="images/shopping-cart.png" alt="Cart" height="24"> ({{ session.cart|default([])|length }})
+                        </a>
+                    </li>
                     {# Only admins see the Admin link #}
                     {% if session.role == 'admin' %}
-                        <li><a href="admin.php">Admin</a></li>
+                        <li>Admin</li>
                     {% endif %}
 
                     <li><a href="logout.php">Log Out</a></li>
