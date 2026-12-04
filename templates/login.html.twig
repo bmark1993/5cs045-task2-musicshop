@@ -8,24 +8,25 @@
 {% endif %}
 
 <div class="row justify-content-center">
-     <div class="col-md-3 text-start">
+    <div class="col-md-4">
         <form method="post" action="login.php">
-            <div class="mb-1">
-                <label for="email" class="form-label">Email: </label>
-                <input type="text" class="form-control" id="email" name="email">
-            </div>
-            <div class="mb-1">
-                <label for="password" class="form-label">Password</label>
-                <input type="password" class="form-control" id="password" name="password" placeholder="Enter password">
+            <div class="form-floating mb-2">
+                <input type="text" class="form-control" id="email" name="email" placeholder="Email: name@example.com">
+                <label for="email">Email</label>
             </div>
 
-            <div class="captcha">
-                <label>What is {{ question }}?</label>
-                <input type="number" name="captcha">
+            <div class="form-floating mb-2">
+                <input type="password" class="form-control" id="password" name="password" placeholder="Password">
+                <label for="password">Password</label>
             </div>
 
-            <button type="submit" class="btn theme-primary w-100">Log In</button>
-             <p class="mt-1">No account? <a href="register.php">Register now</a></p>
+            <div class="form-floating mb-3">
+                <input type="number" class="form-control" id="captcha" name="captcha" placeholder="Answer">
+                <label for="captcha">What is {{ question }}?</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Log In</button>
+            <p class="mt-1">No account? <a href="register.php">Register now</a></p>
         </form>
     </div>
 </div>
