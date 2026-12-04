@@ -69,6 +69,10 @@ MySQL (XAMPP) crash recovery – steps taken
 13. Renamed C:\xampp\mysql\data
 
 
+The website has some security issues as per report done through ZAP systems (changed name from OSWAP) Submitting today so no time to fix issues. 
+
+
+
 Sources used:
 - MariaDB InnoDB Recovery Modes: https://docs.w3cub.com/mariadb/innodb-recovery-modes/
 - Kinsta, XAMPP "MySQL shutdown unexpectedly": https://kinsta.com/blog/xampp-mysql-shutdown-unexpectedly/
