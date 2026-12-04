@@ -1,58 +1,69 @@
 <?php
-
 session_start();
-// Point to library
-require_once 'vendor/autoload.php'; 
+require_once 'vendor/autoload.php';
 require_once 'db.php';
 
-// Set up Environment
 $loader = new \Twig\Loader\FilesystemLoader('templates');
 $twig = new \Twig\Environment($loader);
-$twig->addGlobal('session', $_SESSION);
+$twig->addGlobal('session', $_SESSION); /* Creating a view for the templates pages */
 
-
-$pageTitle = 'The Music Shop';
+$pageTitle = "The Music Shop Login Page";
 $errors = [];
-$q = trim($_GET['q'] ?? '');
-$words = ($q === '') ? [] : preg_split('/\s+/', $q);
 
-//https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html the PHP example show case the prepare statment to prevent SQL injection. 
-$stmt = $conn->prepare('Select A.id, A.name, A.type, A.date_manufactured,
-                                       B.price, C.quantity, D.branch_name
-                                      from products A
-                                      left join prices B
-                                        on B.product_id = A.id
-                                        AND B.updated_date = (select MAX(updated_date)
-                                                                from prices
-                                                                where product_id = A.id)
-                                      left join stock C
-                                      ON C.product_id = A.id 
-                                      left join shops D
-                                      on D.id  = C.shop_id
-                                     order by A.name');
-$stmt -> execute();
-$products = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+$username ='';
+$email = '';
 
-if ($words) {
-    $products = array_filter($products, function ($product) use ($words) {
-        // glue the searchable columns into one line of text 
-        $text = $product['name'] . ' ' . $product['type'] . ' '
-              . $product['branch_name'] . ' ' . $product['date_manufactured'];
-foreach ($words as $word) {
-            // stripos = find text, ignoring capitals. false = not found
-            //   https://www.php.net/manual/en/function.stripos.php
-            if (stripos($text, $word) === false) {
-                return false;   // one word missing = drop this product 
-            }
-        }
-        return true;            // all words found = keep it 
-    });
+
+
+// Only run when user presses submit
+if($_SERVER['REQUEST_METHOD'] === 'POST') {
+//checking what was typed
+    $email = trim($_POST['email']);
+    $password = trim($_POST['password']);
+//making sure both fields are typed/added
+    if ($email === '' || $password === '') {
+        $errors[] = 'Please fill in both fields.';
+    }
+$typed = $_POST['captcha'] ?? '';       // what the user typed 
+$correct = $_SESSION['answer'] ?? '';   // what PHP remembered 
+
+if ($typed != $correct) {
+    $errors[] = 'Captcha answer is wrong.';
 }
 
-              
-echo $twig->render('index.html.twig', [
-    'pageTitle' => $pageTitle,
-    'products' => $products,
-    'q' => $q,
-    ]);
+ if (empty($errors)) {
+    //gather ALL the user data 
+        $stmt = $conn->prepare('SELECT id, email, first_name, password_hash, role FROM users WHERE email = ?');
+        $stmt->bind_param('s', $email);
+        $stmt->execute();
+        $user = $stmt->get_result()->fetch_assoc();
+    //Check if the username & password is found on the database 
+        if ($user && password_verify($password, $user['password_hash'])) {
+                session_regenerate_id(true); // new sessions ID on LOGIN --https://www.php.net/manual/en/function.session-regenerate-id.php GO TO xampp/tmp folder to showcase this working (OR through inspect - application then cookies on the left)
+    //Make sure Session superglobal remebers the user while transfering with different pages.  
+                $_SESSION['user_id'] = $user['id'];
+                $_SESSION['first_name'] = $user['first_name'];
+                $_SESSION['role'] = $user['role'];
+    //To showcase that the person is loged in, sends you to the homepage instead of "prompting errors" 
+                header('Location: index.php'); // https://www.php.net/manual/en/function.header.php
+                exit;
+            } 
+            
+            else {
+                 $errors[] = 'The username or password is incorrect.';
+            }
+     }
 
+}
+
+$a = random_int(1,9);
+$b = random_int(1,9);
+$_SESSION['answer'] = $a +$b;
+$question = $a . '+' . $b;
+
+echo $twig->render('login.html.twig', [
+    'errors' => $errors,
+    'pageTitle' => $pageTitle,
+    'username' => $username,
+    'question' => $question,
+    ]);
