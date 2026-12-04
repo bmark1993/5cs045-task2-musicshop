@@ -17,5 +17,5 @@ if($id) {
 }
 
 
-header('Location: cart.php');
+header('Location: index.php');
 exit;
